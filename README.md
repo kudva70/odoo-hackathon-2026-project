@@ -157,7 +157,7 @@ or on error:
 
 | Member | Role | Ownership |
 |---|---|---|
-| You (Team Lead) | Full-stack + Integration | Auth, architecture, GitHub, integration |
+| Member 1 | Full-stack + Integration | Auth, architecture, GitHub, integration |
 | Member 2 | Backend Developer | Employee + attendance APIs |
 | Member 3 | Frontend Developer | Dashboards + UI |
 | Member 4 | Full-stack + Analytics | Leave + payroll + analytics + testing |
