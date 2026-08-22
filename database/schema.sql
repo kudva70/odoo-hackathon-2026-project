@@ -86,9 +86,6 @@ CREATE TABLE attendance (
 );
 
     -- One attendance record per employee per day
-    CONSTRAINT unique_user_attendance
-        UNIQUE (user_id, date)
-);
 
 
 -- =========================================================
