@@ -1,5 +1,6 @@
 {
 <<<<<<< HEAD
+<<<<<<< HEAD
   "dependencies": {
     "@supabase/supabase-js": "^2.112.3"
 =======
@@ -31,5 +32,9 @@
   "devDependencies": {
     "nodemon": "^3.1.14"
 >>>>>>> 94e7b7950c32ba8b30f2c15d821da1d41b0b6fd6
+=======
+  "dependencies": {
+    "react-router-dom": "^7.18.2"
+>>>>>>> 380b10602406b7304cf75fd365c8aa22d22d2f0c
   }
 }

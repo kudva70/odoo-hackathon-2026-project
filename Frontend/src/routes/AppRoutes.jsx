@@ -1,9 +1,30 @@
 import { Routes, Route } from "react-router-dom";
+import Dashboard from "../pages/dashboard/Dashboard.jsx";
+import Login from "../pages/auth/Login/Login";
+import ProtectedRoute from "./ProtectedRoute";
+
+function Employees() {
+  return <h1>Employees</h1>;
+}
+function Attendance() {
+  return <h1>Attendance</h1>;
+}
+function Payroll() {
+  return <h1>Payroll</h1>;
+}
+function Leave() {
+  return <h1>Leave Management</h1>;
+}
 
 function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<h1>Dayflow HRMS</h1>} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+      <Route path="/employees" element={<ProtectedRoute><Employees /></ProtectedRoute>} />
+      <Route path="/attendance" element={<ProtectedRoute><Attendance /></ProtectedRoute>} />
+      <Route path="/payroll" element={<ProtectedRoute><Payroll /></ProtectedRoute>} />
+      <Route path="/leave" element={<ProtectedRoute><Leave /></ProtectedRoute>} />
     </Routes>
   );
 }
