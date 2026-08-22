@@ -1,9 +1,7 @@
+import Dashboard from "../pages/dashboard/Dashboard.jsx";
 import { Routes, Route } from "react-router-dom";
-import Login from "../pages/auth/Login/Login";
+import Login from "../pages/auth/Login/Login.jsx";
 
-function Dashboard() {
-  return <h1>Dashboard</h1>;
-}
 
 function Employees() {
   return <h1>Employees</h1>;
