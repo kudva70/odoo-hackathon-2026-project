@@ -1,40 +1,21 @@
 {
-<<<<<<< HEAD
-<<<<<<< HEAD
-  "dependencies": {
-    "@supabase/supabase-js": "^2.112.3"
-=======
   "name": "odoo-hackathon-2026-project",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Employee Management System",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js",
+    "dev": "nodemon server.js"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/kudva70/odoo-hackathon-2026-project.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/kudva70/odoo-hackathon-2026-project/issues"
-  },
-  "homepage": "https://github.com/kudva70/odoo-hackathon-2026-project#readme",
   "dependencies": {
+    "@supabase/supabase-js": "^2.112.3",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "mysql2": "^3.23.4"
+    "mysql2": "^3.23.4",
+    "react-router-dom": "^7.18.2"
   },
   "devDependencies": {
     "nodemon": "^3.1.14"
->>>>>>> 94e7b7950c32ba8b30f2c15d821da1d41b0b6fd6
-=======
-  "dependencies": {
-    "react-router-dom": "^7.18.2"
->>>>>>> 380b10602406b7304cf75fd365c8aa22d22d2f0c
   }
 }
