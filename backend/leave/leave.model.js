@@ -1,0 +1,70 @@
+const pool = require('../db');
+
+const Leave = {
+    async getAll() {
+        const [rows] = await pool.query(`
+            SELECT
+                l.id,
+                l.user_id,
+                u.name,
+                u.employee_id,
+                l.type,
+                l.start_date,
+                l.end_date,
+                l.remarks,
+                l.status,
+                l.admin_comment,
+                l.approved_by,
+                l.created_at,
+                l.updated_at
+            FROM leave_request l
+            JOIN users u ON u.id = l.user_id
+            ORDER BY l.created_at DESC
+        `);
+
+        return rows;
+    },
+
+    async getByUserId(userId) {
+        const [rows] = await pool.query(`
+            SELECT
+                id, user_id, type, start_date, end_date,
+                remarks, status, admin_comment, approved_by,
+                created_at, updated_at
+            FROM leave_request
+            WHERE user_id = ?
+            ORDER BY created_at DESC
+        `, [userId]);
+
+        return rows;
+    },
+
+    async apply(userId, { type, start_date, end_date, remarks }) {
+        const [result] = await pool.query(`
+            INSERT INTO leave_request (user_id, type, start_date, end_date, remarks, status)
+            VALUES (?, ?, ?, ?, ?, 'PENDING')
+        `, [userId, type, start_date, end_date, remarks]);
+
+        const [rows] = await pool.query(`
+            SELECT * FROM leave_request WHERE id = ?
+        `, [result.insertId]);
+
+        return rows[0];
+    },
+
+    async updateStatus(leaveId, { status, admin_comment, approved_by }) {
+        await pool.query(`
+            UPDATE leave_request
+            SET status = ?, admin_comment = ?, approved_by = ?
+            WHERE id = ?
+        `, [status, admin_comment, approved_by, leaveId]);
+
+        const [rows] = await pool.query(`
+            SELECT * FROM leave_request WHERE id = ?
+        `, [leaveId]);
+
+        return rows[0];
+    }
+};
+
+module.exports = Leave;
