@@ -1,0 +1,48 @@
+// Centralized API helper. All frontend data fetching should go through here
+// so the backend base URL only needs to change in one place.
+
+const API_BASE_URL = "http://localhost:5000/api";
+
+async function request(path, options = {}) {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    headers: { "Content-Type": "application/json" },
+    ...options,
+  });
+
+  const body = await response.json().catch(() => null);
+
+  if (!response.ok || !body?.success) {
+    throw new Error(body?.message || `Request failed: ${response.status}`);
+  }
+
+  return body.data;
+}
+
+export const api = {
+  attendance: {
+    getAll: () => request("/attendance"),
+    getByUser: (userId) => request(`/attendance/user/${userId}`),
+  },
+  leave: {
+    getAll: () => request("/leave"),
+    getByUser: (userId) => request(`/leave/user/${userId}`),
+    apply: (userId, payload) =>
+      request(`/leave/user/${userId}`, {
+        method: "POST",
+        body: JSON.stringify(payload),
+      }),
+    updateStatus: (leaveId, payload) =>
+      request(`/leave/${leaveId}/status`, {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
+  },
+  payroll: {
+    getAll: () => request("/payroll"),
+    getByUser: (userId) => request(`/payroll/${userId}`),
+  },
+  employee: {
+    getAll: () => request("/employee"),
+    getById: (userId) => request(`/employee/${userId}`),
+  },
+};

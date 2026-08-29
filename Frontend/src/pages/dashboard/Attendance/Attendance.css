@@ -1,0 +1,66 @@
+@import "../../../styles/theme.css";
+
+.table-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.data-table thead {
+  background: var(--slate-100);
+}
+
+.data-table th {
+  text-align: left;
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-500);
+}
+
+.data-table td {
+  padding: 14px 20px;
+  border-top: 1px solid var(--slate-200);
+  color: var(--slate-700);
+}
+
+.data-table tbody tr:hover {
+  background: var(--slate-100);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-present {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--emerald);
+}
+
+.status-absent {
+  background: rgba(244, 63, 94, 0.12);
+  color: var(--rose);
+}
+
+.status-halfday {
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--amber);
+}
+
+.status-leave {
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--violet);
+}

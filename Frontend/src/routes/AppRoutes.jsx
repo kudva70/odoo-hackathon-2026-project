@@ -2,13 +2,11 @@ import { Routes, Route } from "react-router-dom";
 import Dashboard from "../pages/dashboard/Dashboard.jsx";
 import Login from "../pages/auth/Login/Login";
 import Signup from "../pages/auth/Signup/Signup";
+import AttendancePage from "../pages/dashboard/Attendance/Attendance.jsx";
 import ProtectedRoute from "./ProtectedRoute";
 
 function Employees() {
   return <h1>Employees</h1>;
-}
-function Attendance() {
-  return <h1>Attendance</h1>;
 }
 function Payroll() {
   return <h1>Payroll</h1>;
@@ -24,7 +22,7 @@ function AppRoutes() {
       <Route path="/signup" element={<Signup />} />
       <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
       <Route path="/employees" element={<ProtectedRoute><Employees /></ProtectedRoute>} />
-      <Route path="/attendance" element={<ProtectedRoute><Attendance /></ProtectedRoute>} />
+      <Route path="/attendance" element={<ProtectedRoute><AttendancePage /></ProtectedRoute>} />
       <Route path="/payroll" element={<ProtectedRoute><Payroll /></ProtectedRoute>} />
       <Route path="/leave" element={<ProtectedRoute><Leave /></ProtectedRoute>} />
     </Routes>
