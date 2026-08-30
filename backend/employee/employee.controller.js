@@ -46,6 +46,60 @@ const employeeController = {
         }
     },
 
+    async syncUser(req, res) {
+        try {
+            const { supabase_user_id, name, email, role } = req.body;
+
+            if (!supabase_user_id || !name || !email) {
+                return res.status(400).json({
+                    success: false,
+                    message: 'supabase_user_id, name, and email are required'
+                });
+            }
+
+            const user = await Employee.syncUser({ supabase_user_id, name, email, role });
+
+            res.status(201).json({
+                success: true,
+                data: user
+            });
+        } catch (error) {
+            console.error('Error syncing user:', error);
+
+            res.status(500).json({
+                success: false,
+                message: 'Failed to sync user'
+            });
+        }
+    },
+
+    async getBySupabaseId(req, res) {
+        try {
+            const { supabaseUserId } = req.params;
+
+            const user = await Employee.getBySupabaseId(supabaseUserId);
+
+            if (!user) {
+                return res.status(404).json({
+                    success: false,
+                    message: 'User not found'
+                });
+            }
+
+            res.status(200).json({
+                success: true,
+                data: user
+            });
+        } catch (error) {
+            console.error('Error fetching user by supabase id:', error);
+
+            res.status(500).json({
+                success: false,
+                message: 'Failed to fetch user'
+            });
+        }
+    },
+
     async updateEmployeeProfile(req, res) {
         try {
             const { userId } = req.params;

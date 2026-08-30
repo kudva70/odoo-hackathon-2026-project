@@ -44,5 +44,11 @@ export const api = {
   employee: {
     getAll: () => request("/employee"),
     getById: (userId) => request(`/employee/${userId}`),
+    getBySupabaseId: (supabaseUserId) => request(`/employee/supabase/${supabaseUserId}`),
+    updateProfile: (userId, payload) =>
+      request(`/employee/${userId}`, {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
   },
 };

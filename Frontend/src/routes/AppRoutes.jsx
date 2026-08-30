@@ -3,6 +3,7 @@ import Dashboard from "../pages/dashboard/Dashboard.jsx";
 import Login from "../pages/auth/Login/Login";
 import Signup from "../pages/auth/Signup/Signup";
 import AttendancePage from "../pages/dashboard/Attendance/Attendance.jsx";
+import LeavePage from "../pages/dashboard/Leave/Leave.jsx";
 import ProtectedRoute from "./ProtectedRoute";
 
 function Employees() {
@@ -10,9 +11,6 @@ function Employees() {
 }
 function Payroll() {
   return <h1>Payroll</h1>;
-}
-function Leave() {
-  return <h1>Leave Management</h1>;
 }
 
 function AppRoutes() {
@@ -24,7 +22,7 @@ function AppRoutes() {
       <Route path="/employees" element={<ProtectedRoute><Employees /></ProtectedRoute>} />
       <Route path="/attendance" element={<ProtectedRoute><AttendancePage /></ProtectedRoute>} />
       <Route path="/payroll" element={<ProtectedRoute><Payroll /></ProtectedRoute>} />
-      <Route path="/leave" element={<ProtectedRoute><Leave /></ProtectedRoute>} />
+      <Route path="/leave" element={<ProtectedRoute><LeavePage /></ProtectedRoute>} />
     </Routes>
   );
 }
