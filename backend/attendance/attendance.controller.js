@@ -43,8 +43,7 @@ const attendanceController = {
         try {
             const { userId, date } = req.params;
 
-            const attendance =
-                await Attendance.getByUserIdAndDate(userId, date);
+            const attendance = await Attendance.getByUserIdAndDate(userId, date);
 
             if (!attendance) {
                 return res.status(404).json({
@@ -63,6 +62,68 @@ const attendanceController = {
             res.status(500).json({
                 success: false,
                 message: 'Failed to fetch attendance record'
+            });
+        }
+    },
+
+    async getToday(req, res) {
+        try {
+            const { userId } = req.params;
+
+            const attendance = await Attendance.getToday(userId);
+
+            res.status(200).json({
+                success: true,
+                data: attendance || null
+            });
+        } catch (error) {
+            console.error('Error fetching today\'s attendance:', error);
+
+            res.status(500).json({
+                success: false,
+                message: 'Failed to fetch today\'s attendance'
+            });
+        }
+    },
+
+    async checkIn(req, res) {
+        try {
+            const { userId } = req.body;
+
+            if (!userId) {
+                return res.status(400).json({ success: false, message: 'userId is required' });
+            }
+
+            const record = await Attendance.checkIn(userId);
+
+            res.status(201).json({ success: true, data: record });
+        } catch (error) {
+            console.error('Error checking in:', error);
+
+            res.status(400).json({
+                success: false,
+                message: error.message || 'Failed to check in'
+            });
+        }
+    },
+
+    async checkOut(req, res) {
+        try {
+            const { userId } = req.body;
+
+            if (!userId) {
+                return res.status(400).json({ success: false, message: 'userId is required' });
+            }
+
+            const record = await Attendance.checkOut(userId);
+
+            res.status(200).json({ success: true, data: record });
+        } catch (error) {
+            console.error('Error checking out:', error);
+
+            res.status(400).json({
+                success: false,
+                message: error.message || 'Failed to check out'
             });
         }
     }

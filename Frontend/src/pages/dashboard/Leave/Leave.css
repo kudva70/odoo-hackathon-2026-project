@@ -168,6 +168,31 @@
   color: var(--white);
 }
 
+.decision-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+}
+
+.comment-input {
+  border: 1px solid var(--slate-200);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12.5px;
+  font-family: 'Inter', sans-serif;
+}
+
+.comment-input:focus {
+  outline: none;
+  border-color: var(--violet);
+}
+
+.decision-buttons {
+  display: flex;
+  gap: 8px;
+}
+
 @media (max-width: 700px) {
   .leave-form-row {
     grid-template-columns: 1fr;

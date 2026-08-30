@@ -22,6 +22,17 @@ export const api = {
   attendance: {
     getAll: () => request("/attendance"),
     getByUser: (userId) => request(`/attendance/user/${userId}`),
+    getToday: (userId) => request(`/attendance/today/${userId}`),
+    checkIn: (userId) =>
+      request("/attendance/checkin", {
+        method: "POST",
+        body: JSON.stringify({ userId }),
+      }),
+    checkOut: (userId) =>
+      request("/attendance/checkout", {
+        method: "POST",
+        body: JSON.stringify({ userId }),
+      }),
   },
   leave: {
     getAll: () => request("/leave"),

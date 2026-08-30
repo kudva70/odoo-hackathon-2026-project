@@ -93,6 +93,7 @@ function LeavePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [actionError, setActionError] = useState("");
+  const [comments, setComments] = useState({});
 
   async function loadLeaves() {
     setLoading(true);
@@ -123,7 +124,12 @@ function LeavePage() {
     setActionError("");
 
     try {
-      await api.leave.updateStatus(leaveId, { status, admin_comment: null, approved_by: user?.id });
+      await api.leave.updateStatus(leaveId, {
+        status,
+        admin_comment: comments[leaveId] || null,
+        approved_by: user?.id,
+      });
+      setComments((prev) => ({ ...prev, [leaveId]: "" }));
       loadLeaves();
     } catch (err) {
       setActionError(err.message);
@@ -174,7 +180,7 @@ function LeavePage() {
                   <th>End</th>
                   <th>Remarks</th>
                   <th>Status</th>
-                  {role === "admin" && <th>Actions</th>}
+                  {role === "admin" && <th>Admin Comment / Actions</th>}
                 </tr>
               </thead>
               <tbody>
@@ -191,16 +197,27 @@ function LeavePage() {
                     {role === "admin" && (
                       <td className="actions-cell">
                         {r.status === "PENDING" ? (
-                          <>
-                            <button className="action-approve" onClick={() => handleStatusChange(r.id, "APPROVED")}>
-                              Approve
-                            </button>
-                            <button className="action-reject" onClick={() => handleStatusChange(r.id, "REJECTED")}>
-                              Reject
-                            </button>
-                          </>
+                          <div className="decision-panel">
+                            <input
+                              type="text"
+                              className="comment-input"
+                              placeholder="Optional comment..."
+                              value={comments[r.id] || ""}
+                              onChange={(e) =>
+                                setComments((prev) => ({ ...prev, [r.id]: e.target.value }))
+                              }
+                            />
+                            <div className="decision-buttons">
+                              <button className="action-approve" onClick={() => handleStatusChange(r.id, "APPROVED")}>
+                                Approve
+                              </button>
+                              <button className="action-reject" onClick={() => handleStatusChange(r.id, "REJECTED")}>
+                                Reject
+                              </button>
+                            </div>
+                          </div>
                         ) : (
-                          <span className="muted">—</span>
+                          <span className="muted">{r.admin_comment || "—"}</span>
                         )}
                       </td>
                     )}

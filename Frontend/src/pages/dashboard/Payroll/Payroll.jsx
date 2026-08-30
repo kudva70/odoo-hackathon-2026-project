@@ -13,13 +13,23 @@ function formatCurrency(value) {
 }
 
 function SalaryEditRow({ row, onSaved, onCancel }) {
-  const [salary, setSalary] = useState(row.salary ?? "");
+  const existing = row.salary_structure || {};
+  const [basic, setBasic] = useState(existing.basic ?? "");
+  const [hra, setHra] = useState(existing.hra ?? "");
+  const [allowances, setAllowances] = useState(existing.allowances ?? "");
+  const [deductions, setDeductions] = useState(existing.deductions ?? "");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
+  const total =
+    (Number(basic) || 0) +
+    (Number(hra) || 0) +
+    (Number(allowances) || 0) -
+    (Number(deductions) || 0);
+
   async function handleSave() {
-    if (!salary) {
-      setError("Enter a salary amount");
+    if (!basic) {
+      setError("Basic salary is required");
       return;
     }
 
@@ -28,8 +38,13 @@ function SalaryEditRow({ row, onSaved, onCancel }) {
 
     try {
       await api.payroll.updateSalary(row.id, {
-        salary,
-        salary_structure: row.salary_structure || {},
+        salary: total,
+        salary_structure: {
+          basic: Number(basic) || 0,
+          hra: Number(hra) || 0,
+          allowances: Number(allowances) || 0,
+          deductions: Number(deductions) || 0,
+        },
       });
       onSaved();
     } catch (err) {
@@ -40,26 +55,46 @@ function SalaryEditRow({ row, onSaved, onCancel }) {
   }
 
   return (
-    <tr>
-      <td>{row.name} <span className="muted">({row.employee_id})</span></td>
-      <td>
-        <input
-          type="number"
-          className="salary-input"
-          placeholder="e.g. 45000"
-          value={salary}
-          onChange={(e) => setSalary(e.target.value)}
-          autoFocus
-        />
-        {error && <div className="inline-error">{error}</div>}
-      </td>
-      <td className="actions-cell">
-        <button className="action-approve" onClick={handleSave} disabled={saving}>
-          {saving ? "Saving..." : "Save"}
-        </button>
-        <button className="action-reject" onClick={onCancel} disabled={saving}>
-          Cancel
-        </button>
+    <tr className="edit-row">
+      <td colSpan={3}>
+        <div className="salary-edit-panel">
+          <div className="edit-panel-header">
+            <strong>{row.name}</strong>
+            <span className="muted">({row.employee_id})</span>
+          </div>
+
+          <div className="salary-fields">
+            <div className="form-field">
+              <label>Basic</label>
+              <input type="number" value={basic} onChange={(e) => setBasic(e.target.value)} placeholder="e.g. 30000" />
+            </div>
+            <div className="form-field">
+              <label>HRA</label>
+              <input type="number" value={hra} onChange={(e) => setHra(e.target.value)} placeholder="e.g. 10000" />
+            </div>
+            <div className="form-field">
+              <label>Allowances</label>
+              <input type="number" value={allowances} onChange={(e) => setAllowances(e.target.value)} placeholder="e.g. 5000" />
+            </div>
+            <div className="form-field">
+              <label>Deductions</label>
+              <input type="number" value={deductions} onChange={(e) => setDeductions(e.target.value)} placeholder="e.g. 2000" />
+            </div>
+          </div>
+
+          <div className="salary-total">Total monthly salary: <strong>{formatCurrency(total)}</strong></div>
+
+          {error && <div className="inline-error">{error}</div>}
+
+          <div className="edit-panel-actions">
+            <button className="action-approve" onClick={handleSave} disabled={saving}>
+              {saving ? "Saving..." : "Save"}
+            </button>
+            <button className="action-reject" onClick={onCancel} disabled={saving}>
+              Cancel
+            </button>
+          </div>
+        </div>
       </td>
     </tr>
   );
@@ -196,6 +231,8 @@ function EmployeePayrollView({ user }) {
   if (error) return <div className="state-message state-error">Couldn't load payroll: {error}</div>;
   if (!record) return <div className="state-message">Your salary hasn't been set up yet. Contact HR/Admin.</div>;
 
+  const structure = record.salary_structure;
+
   return (
     <div className="table-card">
       <table className="data-table">
@@ -212,6 +249,18 @@ function EmployeePayrollView({ user }) {
           </tr>
         </tbody>
       </table>
+
+      {structure && (
+        <div className="salary-breakdown">
+          <h4>Salary Breakdown</h4>
+          <div className="breakdown-grid">
+            <div><span>Basic</span><strong>{formatCurrency(structure.basic)}</strong></div>
+            <div><span>HRA</span><strong>{formatCurrency(structure.hra)}</strong></div>
+            <div><span>Allowances</span><strong>{formatCurrency(structure.allowances)}</strong></div>
+            <div><span>Deductions</span><strong className="deduction">-{formatCurrency(structure.deductions)}</strong></div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
