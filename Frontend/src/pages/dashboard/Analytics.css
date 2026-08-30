@@ -1,0 +1,121 @@
+@import "../../styles/theme.css";
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.analytics-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+
+.analytics-card h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 16px;
+  margin: 0 0 18px;
+}
+
+.empty-note {
+  color: var(--slate-500);
+  font-size: 13.5px;
+  margin: 0;
+}
+
+.bar-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate-700);
+  text-transform: capitalize;
+}
+
+.bar-track {
+  height: 10px;
+  background: var(--slate-100);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.payroll-summary-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.payroll-summary-grid > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.payroll-summary-grid > div:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.payroll-summary-grid span {
+  font-size: 13px;
+  color: var(--slate-500);
+}
+
+.payroll-summary-grid strong {
+  font-family: 'Sora', sans-serif;
+  font-size: 16px;
+  color: var(--emerald);
+}
+
+.workforce-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.workforce-number {
+  font-family: 'Sora', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  background: linear-gradient(120deg, var(--indigo), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.workforce-label {
+  font-size: 13px;
+  color: var(--slate-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}

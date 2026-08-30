@@ -1,4 +1,5 @@
 const pool = require('../db');
+const Notification = require('../notifications/notification.model');
 
 const Leave = {
     async getAll() {
@@ -77,7 +78,28 @@ const Leave = {
             FROM leave_request WHERE id = ?
         `, [leaveId]);
 
-        return rows[0];
+        const leave = rows[0];
+
+        if (leave && (status === 'APPROVED' || status === 'REJECTED')) {
+            const title = status === 'APPROVED' ? 'Leave Request Approved' : 'Leave Request Rejected';
+            const message = `Your ${leave.type} leave request (${leave.start_date} to ${leave.end_date}) was ${status.toLowerCase()}.` +
+                (admin_comment ? ` Comment: ${admin_comment}` : '');
+
+            // Notification failures shouldn't block the actual approval/rejection —
+            // log and continue rather than throwing.
+            try {
+                await Notification.create({
+                    user_id: leave.user_id,
+                    title,
+                    message,
+                    type: 'leave',
+                });
+            } catch (err) {
+                console.error('Failed to create leave notification:', err);
+            }
+        }
+
+        return leave;
     }
 };
 

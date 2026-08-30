@@ -3,6 +3,7 @@ import { useAuth } from "../../auth/AuthContext";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { api } from "../../services/api";
 import Sidebar from "./Sidebar";
+import NotificationBell from "../../components/NotificationBell";
 import "./Layout.css";
 import "./Dashboard.css";
 
@@ -22,6 +23,7 @@ function countByStatus(summary, status) {
 }
 
 function AdminDashboard({ email }) {
+  const { user } = useCurrentUser();
   const [overview, setOverview] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -64,7 +66,10 @@ function AdminDashboard({ email }) {
             <span className="eyebrow">Admin Portal</span>
             <h1>Dashboard</h1>
           </div>
-          <div className="user-info">{email}</div>
+          <div className="header-actions">
+            <NotificationBell userId={user?.id} />
+            <div className="user-info">{email}</div>
+          </div>
         </header>
 
         <div className="flow-divider" />
@@ -181,7 +186,10 @@ function EmployeeDashboard({ email }) {
             <span className="eyebrow">Employee Portal</span>
             <h1>My Dashboard</h1>
           </div>
-          <div className="user-info">{email}</div>
+          <div className="header-actions">
+            <NotificationBell userId={user?.id} />
+            <div className="user-info">{email}</div>
+          </div>
         </header>
 
         <div className="flow-divider" />

@@ -73,4 +73,12 @@ export const api = {
     getLeaveSummary: () => request("/analytics/leave-summary"),
     getPayrollSummary: () => request("/analytics/payroll-summary"),
   },
+  notifications: {
+    getByUser: (userId) => request(`/notifications/user/${userId}`),
+    getUnreadCount: (userId) => request(`/notifications/user/${userId}/unread-count`),
+    markRead: (id) =>
+      request(`/notifications/${id}/read`, { method: "PUT" }),
+    markAllRead: (userId) =>
+      request(`/notifications/user/${userId}/read-all`, { method: "PUT" }),
+  },
 };
