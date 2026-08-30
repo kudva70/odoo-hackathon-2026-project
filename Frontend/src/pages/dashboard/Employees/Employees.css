@@ -1,0 +1,181 @@
+@import "../../../styles/theme.css";
+
+.table-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.data-table thead {
+  background: var(--slate-100);
+}
+
+.data-table th {
+  text-align: left;
+  padding: 14px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-500);
+}
+
+.data-table td {
+  padding: 14px 20px;
+  border-top: 1px solid var(--slate-200);
+  color: var(--slate-700);
+}
+
+.muted {
+  color: var(--slate-500);
+  font-size: 12.5px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.role-admin {
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--violet);
+}
+
+.role-employee {
+  background: rgba(6, 182, 212, 0.12);
+  color: var(--cyan);
+}
+
+.action-edit {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  background: rgba(79, 70, 229, 0.1);
+  color: var(--indigo);
+}
+
+.action-edit:hover {
+  background: var(--indigo);
+  color: var(--white);
+}
+
+/* ---------- INLINE EDIT PANEL ---------- */
+
+.edit-row td {
+  padding: 0;
+  border-top: 1px solid var(--slate-200);
+}
+
+.edit-panel {
+  background: var(--slate-100);
+  padding: 20px 24px;
+}
+
+.edit-panel-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-family: 'Sora', sans-serif;
+  font-size: 15px;
+}
+
+.edit-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate-500);
+}
+
+.form-field input,
+.form-field textarea {
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-family: 'Inter', sans-serif;
+  color: var(--slate-900);
+  background: var(--white);
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--violet);
+}
+
+.inline-error {
+  color: var(--rose);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.edit-panel-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-approve,
+.action-reject {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action-approve {
+  background: var(--emerald);
+  color: var(--white);
+}
+
+.action-approve:hover {
+  opacity: 0.9;
+}
+
+.action-reject {
+  background: var(--white);
+  color: var(--slate-700);
+  border: 1px solid var(--slate-200);
+}
+
+.action-reject:hover {
+  background: var(--slate-200);
+}
+
+@media (max-width: 700px) {
+  .edit-fields {
+    grid-template-columns: 1fr;
+  }
+}
