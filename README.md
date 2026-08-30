@@ -1,169 +1,449 @@
-# Dayflow — Human Resource Management System
+# 🚀 Dayflow — Human Resource Management System
 
-Every workday, perfectly aligned.
+> **Every workday, perfectly aligned.**
 
-A full-stack HRMS built for [Hackathon 2026]. Digitizes core HR operations: employee onboarding, profile management, attendance tracking, leave management, payroll visibility, and approval workflows for Admins/HR and Employees.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Frontend | React + Vite, React Router |
-| Backend | Node.js + Express |
-| Database | MySQL |
-| Auth | Supabase (email/password auth) |
-
-**Architecture note:** Authentication (sign up / login / sessions) is handled by **Supabase**. All business data (employee profiles, attendance, leave, payroll) lives in **MySQL**, linked to Supabase users via a `supabase_user_id` column on the `users` table.
+Dayflow is a web-based **Human Resource Management System (HRMS)** designed to digitize and streamline essential HR operations including employee management, attendance tracking, leave management, payroll visibility, approval workflows, notifications, and analytics.
 
 ---
 
-## Project Structure
+## 📌 Problem Statement
 
+Managing employee information, attendance, leave requests, payroll details, and HR approvals across separate systems can be inefficient, time-consuming, and difficult to track.
+
+Dayflow provides a centralized platform where **employees and HR/Admin officers** can manage and access HR-related information through role-based dashboards.
+
+---
+
+## 💡 Our Solution
+
+Dayflow provides a centralized HRMS platform with two primary user roles:
+
+### 👨‍💼 Employee
+
+Employees can:
+
+* Securely sign up and sign in
+* View and manage their profile
+* Check in and check out
+* View daily and weekly attendance
+* Apply for leave
+* Track leave request status
+* View salary/payroll information
+* Receive relevant notifications
+
+### 👨‍💻 Admin / HR Officer
+
+HR/Admin users can:
+
+* Manage employee information
+* View employee profiles
+* Monitor attendance
+* Review and approve/reject leave requests
+* Manage salary structures
+* View payroll information
+* Monitor HR analytics and reports
+* Track important notifications and activities
+
+---
+
+# ✨ Key Features
+
+## 🔐 Authentication & Authorization
+
+* Secure user registration and login
+* Email-based authentication
+* Role-based access control
+* Employee and Admin/HR dashboards
+* Protected application routes
+* Secure session management
+
+## 👤 Employee Profile Management
+
+Employees can view their:
+
+* Personal information
+* Job information
+* Salary structure
+* Documents
+* Profile picture
+
+Employees can update permitted fields such as:
+
+* Phone number
+* Address
+* Profile picture
+
+Administrators can manage employee information.
+
+## 🕒 Attendance Management
+
+* Employee check-in
+* Employee check-out
+* Daily attendance view
+* Weekly attendance view
+* Present / Absent / Half-day / Leave status
+* Employees can view their own attendance
+* HR/Admin can monitor employee attendance
+
+## 📝 Leave & Time-Off Management
+
+Employees can:
+
+* Apply for leave
+* Select leave type
+* Select date range
+* Add remarks
+* Track request status
+
+Leave requests support:
+
+* 🟡 Pending
+* 🟢 Approved
+* 🔴 Rejected
+
+HR/Admin can:
+
+* View leave requests
+* Approve requests
+* Reject requests
+* Add comments
+
+## 💰 Payroll & Salary Management
+
+### Employee
+
+* View salary information
+* Access payroll information in read-only mode
+
+### Admin / HR
+
+* View employee payroll information
+* Update salary structures
+* Maintain payroll accuracy
+
+## 📊 Analytics & Reports
+
+The system provides HR/Admin with insights such as:
+
+* Employee statistics
+* Attendance statistics
+* Leave statistics
+* Payroll information
+* HR activity reports
+
+> Additional analytics and reporting features can be expanded as the system evolves.
+
+## 🔔 Notifications
+
+The system is designed to provide alerts for important HR events such as:
+
+* Leave status updates
+* HR approvals
+* Attendance-related notifications
+* Other important employee activities
+
+---
+
+# 🏗️ System Architecture
+
+```text
+                    ┌──────────────────┐
+                    │      USER        │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                  ┌─────────────────────┐
+                  │  React + Vite UI    │
+                  │   Tailwind CSS      │
+                  └──────────┬──────────┘
+                             │
+                         REST APIs
+                             │
+                             ▼
+                  ┌─────────────────────┐
+                  │   Node.js + Express │
+                  │      Backend        │
+                  └───────┬──────┬──────┘
+                          │      │
+             ┌────────────┘      └─────────────┐
+             ▼                                 ▼
+    ┌─────────────────┐               ┌─────────────────┐
+    │  Supabase Auth  │               │      MySQL      │
+    │                 │               │    Database     │
+    └─────────────────┘               └─────────────────┘
+                                             │
+                    ┌────────────────────────┼────────────────────┐
+                    │                        │                    │
+                    ▼                        ▼                    ▼
+               Employees                 Attendance             Leave
+                    │                        │                    │
+                    └────────────────────────┼────────────────────┘
+                                             │
+                                             ▼
+                                        Payroll
+                                             │
+                                             ▼
+                                         Analytics
 ```
-hackathon-2026-team-project/
-├── server.js                  # Express entry point — all API routes mounted here
-├── package.json                # Root deps (express, cors, dotenv, mysql2, nodemon)
+
+---
+
+# 🛠️ Technology Stack
+
+## Frontend
+
+* **React**
+* **Vite**
+* **Tailwind CSS**
+* **React Router**
+
+## Backend
+
+* **Node.js**
+* **Express.js**
+
+## Authentication
+
+* **Supabase Auth**
+
+## Database
+
+* **MySQL**
+
+## Database Driver / Integration
+
+* **mysql2**
+
+## Development Tools
+
+* **Git**
+* **GitHub**
+* **VS Code**
+* **Postman**
+
+## Additional Technologies
+
+* **CORS**
+* **dotenv**
+* **Nodemon**
+* **Concurrently**
+
+---
+
+# 📂 Project Structure
+
+```text
+odoo-hackathon-2026-project/
+│
+├── Frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
 ├── backend/
-│   ├── db.js                   # MySQL connection pool (mysql2/promise)
-│   ├── attendance/              # attendance.model.js / .controller.js / .routes.js
-│   ├── employee/                # employee.model.js / .controller.js / .routes.js
-│   ├── leave/                   # leave.model.js / .controller.js / .routes.js
-│   ├── payroll/                 # payroll.model.js / .controller.js / .routes.js
-│   ├── analytics/               # analytics.model.js / .controller.js / .routes.js
-│   └── .env                     # DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, DB_PORT
-└── Frontend/
-    ├── src/
-    │   ├── App.jsx               # Renders <AppRoutes />
-    │   ├── auth/
-    │   │   ├── supabase.js       # Supabase client init only
-    │   │   └── authService.js    # signUp(), signIn() — Supabase auth calls
-    │   ├── routes/               # AppRoutes.jsx — route definitions
-    │   ├── pages/
-    │   │   ├── auth/Login/
-    │   │   ├── auth/Signup/
-    │   │   └── dashboard/
-    │   └── styles/
-    └── .env                       # VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
+│   ├── server.js
+│   ├── routes/
+│   ├── controllers/
+│   ├── middleware/
+│   └── ...
+│
+├── database/
+│   ├── schema/
+│   ├── migrations/
+│   └── ...
+│
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+> The structure may evolve as additional modules are implemented.
+
+---
+
+# ⚙️ Prerequisites
+
+Before running Dayflow locally, make sure you have installed:
+
+* **Node.js**
+* **npm**
+* **MySQL**
+* **Git**
+
+You will also need a configured **Supabase project** for authentication.
+
+---
+
+# 🚀 Installation
+
+## 1. Clone the Repository
+
+```bash
+git clone https://github.com/kudva70/odoo-hackathon-2026-project.git
+```
+
+Navigate into the project:
+
+```bash
+cd odoo-hackathon-2026-project
 ```
 
 ---
 
-## Setup
+## 2. Install Backend Dependencies
 
-### 1. Database (MySQL)
-
-Database name: `employee_management`
-
-Tables: `users`, `employee_profile`, `attendance`, `leave_request`, `payroll`, `notifications`
-
-Make sure MySQL80 (or your MySQL service) is running before starting the backend.
-
-### 2. Backend
+From the project root:
 
 ```bash
-cd backend
 npm install
 ```
 
-Create `backend/.env`:
-```
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=employee_management
-```
+---
 
-Run from the **project root** (not from inside `backend/`):
-```bash
-npm install
-node server.js
-```
-
-Server runs at `http://localhost:5000`.
-
-### 3. Frontend
+## 3. Install Frontend Dependencies
 
 ```bash
 cd Frontend
 npm install
 ```
 
-Create `Frontend/.env`:
+Return to the project root:
+
+```bash
+cd ..
 ```
-VITE_SUPABASE_URL=your_supabase_project_url
+
+---
+
+# 🔐 Environment Variables
+
+Create the required `.env` files locally.
+
+### Backend
+
+Example:
+
+```env
+PORT=5000
+
+DB_HOST=localhost
+DB_USER=your_mysql_user
+DB_PASSWORD=your_mysql_password
+DB_NAME=dayflow
+
+SUPABASE_URL=your_supabase_url
+SUPABASE_ANON_KEY=your_supabase_anon_key
+```
+
+### Frontend
+
+If required by the frontend configuration:
+
+```env
+VITE_SUPABASE_URL=your_supabase_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
-Get these from your Supabase project → **Project Settings → API**.
+> **Never commit `.env` files, passwords, database credentials, or API keys to GitHub.**
+
+---
+
+# ▶️ Running the Application
+
+From the project root:
 
 ```bash
 npm run dev
 ```
 
-Frontend runs at `http://localhost:5173` (or next available port).
+This starts the backend and frontend development servers together.
 
----
+### Backend
 
-## API Routes
-
-Base URL: `http://localhost:5000`
-
-| Method | Route | Description |
-|---|---|---|
-| GET | `/` | Health check |
-| GET | `/api/attendance` | All attendance records |
-| GET | `/api/attendance/user/:userId` | Attendance for one user |
-| GET | `/api/attendance/user/:userId/date/:date` | Attendance for one user on one date |
-| GET | `/api/employee` | All employees (joined with profile) |
-| GET | `/api/employee/:userId` | One employee by ID |
-| PUT | `/api/employee/:userId` | Update employee profile fields |
-| GET | `/api/leave` | All leave requests |
-| GET | `/api/leave/user/:userId` | Leave requests for one user |
-| POST | `/api/leave/user/:userId` | Apply for leave |
-| PUT | `/api/leave/:leaveId/status` | Approve/reject a leave request |
-| GET | `/api/payroll` | All payroll records |
-| GET | `/api/payroll/:userId` | Payroll for one user |
-| PUT | `/api/payroll/:userId` | Update salary / salary structure |
-| GET | `/api/analytics/overview` | Combined attendance/leave/payroll summary |
-| GET | `/api/analytics/attendance-summary` | Attendance counts by status |
-| GET | `/api/analytics/leave-summary` | Leave counts by status |
-| GET | `/api/analytics/payroll-summary` | Total employees, total/average salary |
-
-All responses follow the shape:
-```json
-{ "success": true, "data": ... }
-```
-or on error:
-```json
-{ "success": false, "message": "..." }
+```text
+Node.js + Express
+http://localhost:5000
 ```
 
----
+### Frontend
 
-## Known Issues / TODO
+```text
+React + Vite
+http://localhost:5173
+```
 
-- [ ] **Supabase ↔ MySQL sync**: signing up via Supabase does not yet create a matching row in the MySQL `users` table. Needs a backend endpoint (or Supabase webhook) to create the `users` row (with `supabase_user_id`, `employee_id`, `name`, `email`, `role`) right after signup.
-- [ ] `signIn()` function not yet written in `authService.js` — only `signUp()` exists.
-- [ ] Tables `attendance`, `leave_request`, `payroll` have no seed/test data yet — UI will show empty states until data is added.
-- [ ] Frontend routes/pages beyond Login/Signup/Dashboard are still in progress.
-- [ ] Standardize on one `.env` location for the backend (currently only in `backend/.env`; `server.js` at root loads `dotenv` from the root by default — keep both in sync, or point `dotenv.config()` at `../backend/.env` explicitly).
-
----
-
-## Team
-
-| Member | Role | Ownership |
-|---|---|---|
-| Member 1 | Full-stack + Integration | Auth, architecture, GitHub, integration |
-| Member 2 | Backend Developer | Employee + attendance APIs |
-| Member 3 | Frontend Developer | Dashboards + UI |
-| Member 4 | Full-stack + Analytics | Leave + payroll + analytics + testing |
+> The exact ports may change depending on the local configuration.
 
 ---
 
-## Design
+# 🔄 Development Workflow
 
-Wireframes: https://link.excalidraw.com/l/65VNwvy7c4X/58RLEJ4oOwh
+This project uses Git and GitHub for collaborative development.
+
+Before starting work:
+
+```bash
+git pull
+```
+
+After completing a feature:
+
+```bash
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+Team members should work on separate modules/files whenever possible to minimize merge conflicts.
+
+---
+
+# 👥 Team
+
+| Member                 | Responsibility                                                      |
+| ---------------        | ------------------------------------------------------------------- |
+| **Aditya Kudva K**     | System architecture, authentication, integration, GitHub management |
+| **Prakyath Poorary**   | Backend, employee management, attendance                            |
+| **Prithvi Shetty**     | Frontend, dashboards, UI/UX                                         |
+| **Prathik Shetty**     | Leave management, payroll, analytics, testing                       |
+
+---
+
+
+---
+
+# 🎯 Project Goals
+
+Dayflow aims to provide:
+
+* A centralized HR management platform
+* Faster HR workflows
+* Better employee self-service
+* Transparent leave and attendance tracking
+* Role-based access to sensitive HR information
+* Better visibility into organizational data
+* A clean and intuitive user experience
+
+---
+
+# 🏆 Odoo Hackathon 2026
+
+**Project:** Dayflow — Human Resource Management System
+
+**Repository:**
+https://github.com/kudva70/odoo-hackathon-2026-project
+
+Built as part of the **Odoo Hackathon 2026**.
+
+---
+
+## 📄 License
+
+This project was developed for the Odoo Hackathon 2026.
+
+---
+
+<p align="center">
+  <b>Dayflow — Every workday, perfectly aligned. 🚀</b>
+</p>
