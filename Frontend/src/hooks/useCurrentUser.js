@@ -1,54 +1,45 @@
-// Centralized API helper. All frontend data fetching should go through here
-// so the backend base URL only needs to change in one place.
+import { useEffect, useState } from "react";
+import { useAuth } from "../auth/AuthContext";
+import { api } from "../services/api";
 
-const API_BASE_URL = "http://localhost:5000/api";
+export function useCurrentUser() {
+  const { session } = useAuth();
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-async function request(path, options = {}) {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    headers: { "Content-Type": "application/json" },
-    ...options,
-  });
+  useEffect(() => {
+    let cancelled = false;
+    const supabaseUserId = session?.user?.id;
 
-  const body = await response.json().catch(() => null);
+    if (!supabaseUserId) {
+      setLoading(false);
+      return;
+    }
 
-  if (!response.ok || !body?.success) {
-    throw new Error(body?.message || `Request failed: ${response.status}`);
-  }
+    async function loadUser() {
+      setLoading(true);
+      setError("");
 
-  return body.data;
+      try {
+        const data = await api.employee.getBySupabaseId(supabaseUserId);
+        if (!cancelled) setUser(data);
+      } catch (err) {
+        if (!cancelled) {
+          setError(
+            "We couldn't find your employee record yet. If you just signed up, try refreshing in a moment."
+          );
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    loadUser();
+    return () => {
+      cancelled = true;
+    };
+  }, [session?.user?.id]);
+
+  return { user, loading, error };
 }
-
-export const api = {
-  attendance: {
-    getAll: () => request("/attendance"),
-    getByUser: (userId) => request(`/attendance/user/${userId}`),
-  },
-  leave: {
-    getAll: () => request("/leave"),
-    getByUser: (userId) => request(`/leave/user/${userId}`),
-    apply: (userId, payload) =>
-      request(`/leave/user/${userId}`, {
-        method: "POST",
-        body: JSON.stringify(payload),
-      }),
-    updateStatus: (leaveId, payload) =>
-      request(`/leave/${leaveId}/status`, {
-        method: "PUT",
-        body: JSON.stringify(payload),
-      }),
-  },
-  payroll: {
-    getAll: () => request("/payroll"),
-    getByUser: (userId) => request(`/payroll/${userId}`),
-  },
-  employee: {
-    getAll: () => request("/employee"),
-    getById: (userId) => request(`/employee/${userId}`),
-    getBySupabaseId: (supabaseUserId) => request(`/employee/supabase/${supabaseUserId}`),
-    updateProfile: (userId, payload) =>
-      request(`/employee/${userId}`, {
-        method: "PUT",
-        body: JSON.stringify(payload),
-      }),
-  },
-};

@@ -40,6 +40,11 @@ export const api = {
   payroll: {
     getAll: () => request("/payroll"),
     getByUser: (userId) => request(`/payroll/${userId}`),
+    updateSalary: (userId, payload) =>
+      request(`/payroll/${userId}`, {
+        method: "PUT",
+        body: JSON.stringify(payload),
+      }),
   },
   employee: {
     getAll: () => request("/employee"),
