@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
 import { useAuth } from "../../auth/AuthContext";
+import { useCurrentUser } from "../../hooks/useCurrentUser";
+import { api } from "../../services/api";
 import Sidebar from "./Sidebar";
 import "./Layout.css";
 import "./Dashboard.css";
@@ -13,7 +16,44 @@ function StatCard({ label, value, sub, accent }) {
   );
 }
 
+function countByStatus(summary, status) {
+  const entry = summary?.find((s) => s.status === status);
+  return entry ? entry.count : 0;
+}
+
 function AdminDashboard({ email }) {
+  const [overview, setOverview] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function load() {
+      setLoading(true);
+      setError("");
+
+      try {
+        const data = await api.analytics.getOverview();
+        if (!cancelled) setOverview(data);
+      } catch (err) {
+        if (!cancelled) setError(err.message);
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    load();
+    return () => { cancelled = true; };
+  }, []);
+
+  const presentToday = countByStatus(overview?.attendance_summary, "PRESENT");
+  const totalAttendanceRows = overview?.attendance_summary?.reduce((sum, s) => sum + s.count, 0) || 0;
+  const attendanceRate = totalAttendanceRows > 0
+    ? ((presentToday / totalAttendanceRows) * 100).toFixed(1)
+    : "0.0";
+  const pendingLeave = countByStatus(overview?.leave_summary, "PENDING");
+
   return (
     <div className="dashboard">
       <Sidebar role="admin" />
@@ -34,35 +74,103 @@ function AdminDashboard({ email }) {
           <p>Manage your employees, attendance, payroll and HR activities from one place.</p>
         </section>
 
-        <section className="stats-grid">
-          <StatCard label="Total Employees" value="248" sub="Active employees" accent="violet" />
-          <StatCard label="Present Today" value="218" sub="87.9% attendance" accent="cyan" />
-          <StatCard label="Leave Requests" value="12" sub="Pending approval" accent="amber" />
-          <StatCard label="Monthly Payroll" value="₹42.8L" sub="Current month" accent="emerald" />
-        </section>
+        {loading && <p className="state-message">Loading dashboard…</p>}
+        {!loading && error && <div className="state-message state-error">Couldn't load stats: {error}</div>}
 
-        <section className="dashboard-grid">
-          <div className="dashboard-card">
-            <h3>Attendance Overview</h3>
-            <p>Today's employee attendance</p>
-            <div className="progress-container">
-              <div className="progress-bar" style={{ width: "87.9%" }}></div>
-            </div>
-            <strong>87.9%</strong>
-          </div>
+        {!loading && !error && overview && (
+          <>
+            <section className="stats-grid">
+              <StatCard
+                label="Total Employees"
+                value={overview.total_employees}
+                sub="Active employees"
+                accent="violet"
+              />
+              <StatCard
+                label="Attendance Records"
+                value={`${attendanceRate}%`}
+                sub={`${presentToday} present entries logged`}
+                accent="cyan"
+              />
+              <StatCard
+                label="Leave Requests"
+                value={pendingLeave}
+                sub="Pending approval"
+                accent="amber"
+              />
+              <StatCard
+                label="Monthly Payroll"
+                value={`₹${Number(overview.payroll_summary.total_monthly_payroll).toLocaleString("en-IN")}`}
+                sub={`${overview.payroll_summary.total_employees} on payroll`}
+                accent="emerald"
+              />
+            </section>
 
-          <div className="dashboard-card">
-            <h3>Leave Requests</h3>
-            <p>12 requests waiting for approval</p>
-            <button className="card-button">Review Requests</button>
-          </div>
-        </section>
+            <section className="dashboard-grid">
+              <div className="dashboard-card">
+                <h3>Attendance Overview</h3>
+                <p>Present entries across all logged attendance</p>
+                <div className="progress-container">
+                  <div className="progress-bar" style={{ width: `${attendanceRate}%` }}></div>
+                </div>
+                <strong>{attendanceRate}%</strong>
+              </div>
+
+              <div className="dashboard-card">
+                <h3>Leave Requests</h3>
+                <p>{pendingLeave} requests waiting for approval</p>
+                <a href="/leave"><button className="card-button">Review Requests</button></a>
+              </div>
+            </section>
+          </>
+        )}
       </main>
     </div>
   );
 }
 
 function EmployeeDashboard({ email }) {
+  const { user, loading: userLoading } = useCurrentUser();
+  const [attendance, setAttendance] = useState([]);
+  const [leave, setLeave] = useState([]);
+  const [payroll, setPayroll] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (userLoading || !user) return;
+
+    let cancelled = false;
+
+    async function load() {
+      setLoading(true);
+
+      try {
+        const [attendanceData, leaveData, payrollData] = await Promise.all([
+          api.attendance.getByUser(user.id),
+          api.leave.getByUser(user.id),
+          api.payroll.getByUser(user.id).catch(() => null),
+        ]);
+
+        if (!cancelled) {
+          setAttendance(attendanceData);
+          setLeave(leaveData);
+          setPayroll(payrollData);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+
+    load();
+    return () => { cancelled = true; };
+  }, [userLoading, user]);
+
+  const presentCount = attendance.filter((a) => a.status === "PRESENT").length;
+  const attendanceRate = attendance.length > 0
+    ? ((presentCount / attendance.length) * 100).toFixed(0)
+    : "—";
+  const pendingLeaveCount = leave.filter((l) => l.status === "PENDING").length;
+
   return (
     <div className="dashboard">
       <Sidebar role="employee" />
@@ -81,29 +189,62 @@ function EmployeeDashboard({ email }) {
         <section className="welcome-card">
           <h2>Welcome back 👋</h2>
           <p>Here's an overview of your attendance, leave and payroll.</p>
-          <button className="primary-button">Check In</button>
         </section>
 
-        <section className="stats-grid">
-          <StatCard label="Attendance" value="94%" sub="This month" accent="cyan" />
-          <StatCard label="Leave Balance" value="12" sub="Days remaining" accent="amber" />
-          <StatCard label="Work Hours" value="168h" sub="This month" accent="violet" />
-          <StatCard label="Last Salary" value="₹45K" sub="July 2026" accent="emerald" />
-        </section>
+        {(loading || userLoading) && <p className="state-message">Loading your dashboard…</p>}
 
-        <section className="dashboard-grid">
-          <div className="dashboard-card">
-            <h3>Today's Attendance</h3>
-            <p>You haven't checked out yet.</p>
-            <button className="card-button">View Attendance</button>
-          </div>
+        {!loading && !userLoading && (
+          <>
+            <section className="stats-grid">
+              <StatCard
+                label="Attendance"
+                value={attendanceRate === "—" ? "—" : `${attendanceRate}%`}
+                sub={`${attendance.length} days logged`}
+                accent="cyan"
+              />
+              <StatCard
+                label="Leave Requests"
+                value={pendingLeaveCount}
+                sub="Pending approval"
+                accent="amber"
+              />
+              <StatCard
+                label="Total Leave Applied"
+                value={leave.length}
+                sub="All time"
+                accent="violet"
+              />
+              <StatCard
+                label="Salary"
+                value={payroll ? `₹${Number(payroll.salary).toLocaleString("en-IN")}` : "Not set"}
+                sub="Monthly"
+                accent="emerald"
+              />
+            </section>
 
-          <div className="dashboard-card">
-            <h3>Leave Balance</h3>
-            <p>You have 12 leave days remaining.</p>
-            <button className="card-button">Apply for Leave</button>
-          </div>
-        </section>
+            <section className="dashboard-grid">
+              <div className="dashboard-card">
+                <h3>Recent Attendance</h3>
+                <p>
+                  {attendance.length > 0
+                    ? `Most recent: ${attendance[0].date} — ${attendance[0].status}`
+                    : "No attendance recorded yet."}
+                </p>
+                <a href="/attendance"><button className="card-button">View Attendance</button></a>
+              </div>
+
+              <div className="dashboard-card">
+                <h3>Leave Status</h3>
+                <p>
+                  {leave.length > 0
+                    ? `You have ${pendingLeaveCount} request(s) pending review.`
+                    : "You haven't applied for leave yet."}
+                </p>
+                <a href="/leave"><button className="card-button">Apply for Leave</button></a>
+              </div>
+            </section>
+          </>
+        )}
       </main>
     </div>
   );
@@ -112,8 +253,6 @@ function EmployeeDashboard({ email }) {
 function Dashboard() {
   const { session } = useAuth();
 
-  // Roles are stored uppercase in Supabase user_metadata (see authService.js),
-  // so normalize to lowercase here for a stable, case-safe comparison.
   const role = session?.user?.user_metadata?.role?.toLowerCase();
   const email = session?.user?.email;
 

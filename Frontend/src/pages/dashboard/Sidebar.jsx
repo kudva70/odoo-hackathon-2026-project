@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { supabase } from "../../auth/supabase";
 import "./Sidebar.css";
 
 // "path" must match the routes defined in AppRoutes.jsx exactly,
@@ -25,6 +26,12 @@ const EMPLOYEE_NAV = [
 function Sidebar({ role }) {
   const items = role === "admin" ? ADMIN_NAV : EMPLOYEE_NAV;
   const location = useLocation();
+  const navigate = useNavigate();
+
+  async function handleLogout() {
+    await supabase.auth.signOut();
+    navigate("/login");
+  }
 
   return (
     <aside className="sidebar">
@@ -45,6 +52,11 @@ function Sidebar({ role }) {
           </Link>
         ))}
       </nav>
+
+      <button className="logout-button" onClick={handleLogout}>
+        <span className="nav-icon">⎋</span>
+        Logout
+      </button>
 
       <div className="sidebar-footer">
         <div className="flow-line" />

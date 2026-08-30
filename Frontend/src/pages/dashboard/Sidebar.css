@@ -81,6 +81,29 @@
   text-align: center;
 }
 
+.logout-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 500;
+  font-size: 14.5px;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.logout-button:hover {
+  background: rgba(244, 63, 94, 0.15);
+  color: #FCA5AF;
+}
+
 .sidebar-footer {
   padding-top: 20px;
 }

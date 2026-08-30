@@ -56,4 +56,10 @@ export const api = {
         body: JSON.stringify(payload),
       }),
   },
+  analytics: {
+    getOverview: () => request("/analytics/overview"),
+    getAttendanceSummary: () => request("/analytics/attendance-summary"),
+    getLeaveSummary: () => request("/analytics/leave-summary"),
+    getPayrollSummary: () => request("/analytics/payroll-summary"),
+  },
 };
