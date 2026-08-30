@@ -9,7 +9,7 @@ const employeeRoutes = require('./backend/employee/employee.routes');
 const payrollRoutes = require('./backend/payroll/payroll.routes');
 const leaveRoutes = require('./backend/leave/leave.routes');
 const analyticsRoutes = require('./backend/analytics/analytics.routes');
-
+const notificationRoutes = require('./backend/notifications/notification.routes');
 
 const app = express();
 
@@ -28,7 +28,7 @@ app.use('/api/employee', employeeRoutes);
 app.use('/api/payroll', payrollRoutes);
 app.use('/api/leave', leaveRoutes);
 app.use('/api/analytics', analyticsRoutes);
-
+app.use('/api/notifications', notificationRoutes);
 
 const PORT = process.env.PORT || 5000;
 
