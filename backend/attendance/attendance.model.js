@@ -6,7 +6,7 @@ const Attendance = {
             SELECT
                 id,
                 user_id,
-                date,
+                DATE_FORMAT(date, '%Y-%m-%d') AS date,
                 check_in,
                 check_out,
                 status,
@@ -24,7 +24,7 @@ const Attendance = {
             SELECT
                 id,
                 user_id,
-                date,
+                DATE_FORMAT(date, '%Y-%m-%d') AS date,
                 check_in,
                 check_out,
                 status,
@@ -43,7 +43,7 @@ const Attendance = {
             SELECT
                 id,
                 user_id,
-                date,
+                DATE_FORMAT(date, '%Y-%m-%d') AS date,
                 check_in,
                 check_out,
                 status,

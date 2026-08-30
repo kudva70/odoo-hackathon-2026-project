@@ -60,6 +60,11 @@
   color: var(--amber);
 }
 
+.status-late {
+  background: rgba(244, 63, 94, 0.08);
+  color: #E11D48;
+}
+
 .status-leave {
   background: rgba(124, 58, 237, 0.12);
   color: var(--violet);

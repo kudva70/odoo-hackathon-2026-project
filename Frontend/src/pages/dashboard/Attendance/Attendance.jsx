@@ -6,11 +6,20 @@ import "../Layout.css";
 import "./Attendance.css";
 
 const STATUS_STYLES = {
-  Present: "status-present",
-  Absent: "status-absent",
-  "Half-day": "status-halfday",
-  Leave: "status-leave",
+  PRESENT: "status-present",
+  ABSENT: "status-absent",
+  HALF_DAY: "status-halfday",
+  LATE: "status-late",
+  ON_LEAVE: "status-leave",
 };
+
+function formatStatus(status) {
+  return status
+    .toLowerCase()
+    .split("_")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
 
 function AttendancePage() {
   const { session } = useAuth();
@@ -95,7 +104,7 @@ function AttendancePage() {
                     <td>{r.check_out ?? "—"}</td>
                     <td>
                       <span className={`status-badge ${STATUS_STYLES[r.status] || ""}`}>
-                        {r.status}
+                        {formatStatus(r.status)}
                       </span>
                     </td>
                   </tr>
@@ -109,4 +118,4 @@ function AttendancePage() {
   );
 }
 
-export default AttendancePage;
+export default AttendancePage;  

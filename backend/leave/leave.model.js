@@ -9,8 +9,8 @@ const Leave = {
                 u.name,
                 u.employee_id,
                 l.type,
-                l.start_date,
-                l.end_date,
+                DATE_FORMAT(l.start_date, '%Y-%m-%d') AS start_date,
+                DATE_FORMAT(l.end_date, '%Y-%m-%d') AS end_date,
                 l.remarks,
                 l.status,
                 l.admin_comment,
@@ -28,7 +28,9 @@ const Leave = {
     async getByUserId(userId) {
         const [rows] = await pool.query(`
             SELECT
-                id, user_id, type, start_date, end_date,
+                id, user_id, type,
+                DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
+                DATE_FORMAT(end_date, '%Y-%m-%d') AS end_date,
                 remarks, status, admin_comment, approved_by,
                 created_at, updated_at
             FROM leave_request
@@ -46,7 +48,13 @@ const Leave = {
         `, [userId, type, start_date, end_date, remarks]);
 
         const [rows] = await pool.query(`
-            SELECT * FROM leave_request WHERE id = ?
+            SELECT
+                id, user_id, type,
+                DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
+                DATE_FORMAT(end_date, '%Y-%m-%d') AS end_date,
+                remarks, status, admin_comment, approved_by,
+                created_at, updated_at
+            FROM leave_request WHERE id = ?
         `, [result.insertId]);
 
         return rows[0];
@@ -60,7 +68,13 @@ const Leave = {
         `, [status, admin_comment, approved_by, leaveId]);
 
         const [rows] = await pool.query(`
-            SELECT * FROM leave_request WHERE id = ?
+            SELECT
+                id, user_id, type,
+                DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
+                DATE_FORMAT(end_date, '%Y-%m-%d') AS end_date,
+                remarks, status, admin_comment, approved_by,
+                created_at, updated_at
+            FROM leave_request WHERE id = ?
         `, [leaveId]);
 
         return rows[0];

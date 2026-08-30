@@ -1,0 +1,163 @@
+@import "../../../styles/theme.css";
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.profile-card {
+  background: var(--white);
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  padding: 28px 26px;
+}
+
+.read-only-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.avatar-circle {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: var(--white);
+  font-family: 'Sora', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.avatar-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.read-only-card h2 {
+  font-family: 'Sora', sans-serif;
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.role-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.role-admin {
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--violet);
+}
+
+.role-employee {
+  background: rgba(6, 182, 212, 0.12);
+  color: var(--cyan);
+}
+
+.profile-details {
+  width: 100%;
+  text-align: left;
+  margin: 0;
+}
+
+.profile-details dt {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-500);
+  margin-top: 14px;
+}
+
+.profile-details dd {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--slate-900);
+}
+
+.edit-card h3 {
+  font-family: 'Sora', sans-serif;
+  font-size: 17px;
+  margin: 0 0 4px;
+}
+
+.edit-hint {
+  font-size: 13px;
+  color: var(--slate-500);
+  margin: 0 0 20px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.form-field label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate-500);
+}
+
+.form-field input {
+  border: 1px solid var(--slate-200);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: 'Inter', sans-serif;
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: var(--violet);
+}
+
+.inline-error {
+  color: var(--rose);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+.inline-success {
+  color: var(--emerald);
+  font-size: 13px;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.edit-card .primary-button {
+  background: var(--indigo);
+  color: var(--white);
+  border: none;
+  padding: 11px 24px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.edit-card .primary-button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 800px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+}
