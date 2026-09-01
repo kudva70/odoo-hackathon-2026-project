@@ -1,4 +1,4 @@
-# 🚀 Dayflow — Human Resource Management System
+# Dayflow — Human Resource Management System
 
 > **Every workday, perfectly aligned.**
 
@@ -6,7 +6,7 @@ Dayflow is a web-based **Human Resource Management System (HRMS)** designed to d
 
 ---
 
-## 📌 Problem Statement
+## Problem Statement
 
 Managing employee information, attendance, leave requests, payroll details, and HR approvals across separate systems can be inefficient, time-consuming, and difficult to track.
 
@@ -14,11 +14,11 @@ Dayflow provides a centralized platform where **employees and HR/Admin officers*
 
 ---
 
-## 💡 Our Solution
+## Our Solution
 
 Dayflow provides a centralized HRMS platform with two primary user roles:
 
-### 👨‍💼 Employee
+### Employee
 
 Employees can:
 
@@ -31,7 +31,7 @@ Employees can:
 * View salary/payroll information
 * Receive relevant notifications
 
-### 👨‍💻 Admin / HR Officer
+### Admin / HR Officer
 
 HR/Admin users can:
 
@@ -46,9 +46,9 @@ HR/Admin users can:
 
 ---
 
-# ✨ Key Features
+# Key Features
 
-## 🔐 Authentication & Authorization
+## Authentication & Authorization
 
 * Secure user registration and login
 * Email-based authentication
@@ -57,7 +57,7 @@ HR/Admin users can:
 * Protected application routes
 * Secure session management
 
-## 👤 Employee Profile Management
+## Employee Profile Management
 
 Employees can view their:
 
@@ -75,7 +75,7 @@ Employees can update permitted fields such as:
 
 Administrators can manage employee information.
 
-## 🕒 Attendance Management
+## Attendance Management
 
 * Employee check-in
 * Employee check-out
@@ -85,7 +85,7 @@ Administrators can manage employee information.
 * Employees can view their own attendance
 * HR/Admin can monitor employee attendance
 
-## 📝 Leave & Time-Off Management
+## Leave & Time-Off Management
 
 Employees can:
 
@@ -97,9 +97,9 @@ Employees can:
 
 Leave requests support:
 
-* 🟡 Pending
-* 🟢 Approved
-* 🔴 Rejected
+* Pending
+* Approved
+* Rejected
 
 HR/Admin can:
 
@@ -108,7 +108,7 @@ HR/Admin can:
 * Reject requests
 * Add comments
 
-## 💰 Payroll & Salary Management
+## Payroll & Salary Management
 
 ### Employee
 
@@ -121,7 +121,7 @@ HR/Admin can:
 * Update salary structures
 * Maintain payroll accuracy
 
-## 📊 Analytics & Reports
+## Analytics & Reports
 
 The system provides HR/Admin with insights such as:
 
@@ -133,7 +133,7 @@ The system provides HR/Admin with insights such as:
 
 > Additional analytics and reporting features can be expanded as the system evolves.
 
-## 🔔 Notifications
+## Notifications
 
 The system is designed to provide alerts for important HR events such as:
 
@@ -144,7 +144,7 @@ The system is designed to provide alerts for important HR events such as:
 
 ---
 
-# 🏗️ System Architecture
+# System Architecture
 
 ```text
                     ┌──────────────────┐
@@ -188,7 +188,7 @@ The system is designed to provide alerts for important HR events such as:
 
 ---
 
-# 🛠️ Technology Stack
+# Technology Stack
 
 ## Frontend
 
@@ -230,7 +230,7 @@ The system is designed to provide alerts for important HR events such as:
 
 ---
 
-# 📂 Project Structure
+# Project Structure
 
 ```text
 odoo-hackathon-2026-project/
@@ -262,7 +262,7 @@ odoo-hackathon-2026-project/
 
 ---
 
-# ⚙️ Prerequisites
+# Prerequisites
 
 Before running Dayflow locally, make sure you have installed:
 
@@ -275,7 +275,7 @@ You will also need a configured **Supabase project** for authentication.
 
 ---
 
-# 🚀 Installation
+# Installation
 
 ## 1. Clone the Repository
 
@@ -316,7 +316,7 @@ cd ..
 
 ---
 
-# 🔐 Environment Variables
+# Environment Variables
 
 Create the required `.env` files locally.
 
@@ -349,7 +349,7 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 
 ---
 
-# ▶️ Running the Application
+# Running the Application
 
 From the project root:
 
@@ -377,7 +377,7 @@ http://localhost:5173
 
 ---
 
-# 🔄 Development Workflow
+# Development Workflow
 
 This project uses Git and GitHub for collaborative development.
 
@@ -399,7 +399,7 @@ Team members should work on separate modules/files whenever possible to minimize
 
 ---
 
-# 👥 Team
+# Team
 
 | Member                 | Responsibility                                                      |
 | ---------------        | ------------------------------------------------------------------- |
@@ -413,7 +413,7 @@ Team members should work on separate modules/files whenever possible to minimize
 
 ---
 
-# 🎯 Project Goals
+# Project Goals
 
 Dayflow aims to provide:
 
@@ -427,7 +427,7 @@ Dayflow aims to provide:
 
 ---
 
-# 🏆 Odoo Hackathon 2026
+# Odoo Hackathon 2026
 
 **Project:** Dayflow — Human Resource Management System
 
@@ -438,7 +438,7 @@ Built as part of the **Odoo Hackathon 2026**.
 
 ---
 
-## 📄 License
+## License
 
 This project was developed for the Odoo Hackathon 2026.
 
