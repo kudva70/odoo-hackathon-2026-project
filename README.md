@@ -405,7 +405,7 @@ Team members should work on separate modules/files whenever possible to minimize
 | ---------------        | ------------------------------------------------------------------- |
 | **Aditya Kudva K**     | System architecture, authentication, integration, GitHub management |
 | **Prakyath Poorary**   | Backend, employee management, attendance                            |
-| **Prithvi Shetty**     | Frontend, dashboards, UI/UX                                         |
+| **Prithvi Shetty**     | Frontend, dashboards, UI/UX  ,partial authentication                                       |
 | **Prathik Shetty**     | Leave management, payroll, analytics, testing                       |
 
 ---
