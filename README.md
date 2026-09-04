@@ -330,7 +330,7 @@ PORT=5000
 DB_HOST=localhost
 DB_USER=your_mysql_user
 DB_PASSWORD=your_mysql_password
-DB_NAME=dayflow
+DB_NAME=employee_management
 
 SUPABASE_URL=your_supabase_url
 SUPABASE_ANON_KEY=your_supabase_anon_key
